@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EWallet – Transfer Funds</title>
+  <link rel="stylesheet" href="css/send_money.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="nav-logo">
+        <!-- ICON SLOT ➜ icons/ewallet-logo.svg -->
+        <img src="icons/Wallet.png" alt="" class="icon-logo" />
+        <span>EWallet</span>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Notifications">
+        <!-- ICON SLOT ➜ icons/bell.svg -->
+        <img src="icons/notificationbell.png" alt="Notifications" class="icon-md" />
+      </button>
+      <button class="icon-btn" aria-label="Profile">
+        <!-- ICON SLOT ➜ icons/user.svg -->
+        <img src="icons/userprofile.png" alt="Profile" class="icon-md" />
+      </button>
+      <div class="nav-user">
+        <span class="user-name">Username</span>
+        <span class="user-email">email@yz.com</span>
+      </div>
+      <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── MAIN ── -->
+  <main class="main-content">
+    <h1 class="page-title">Transfer Funds</h1>
+
+    <div class="content-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="left-col">
+
+        <!-- Select Recipient Card -->
+        <div class="card recipient-card">
+          <label class="card-label">Select Recipient</label>
+          <div class="search-box">
+            <!-- ICON SLOT ➜ icons/user-circle.svg  (the @ / user icon inside the input) -->
+            <img src="icons/username.png" alt="" class="icon-input-left" />
+            <input
+              type="text"
+              id="recipientInput"
+              class="search-input"
+              placeholder="username"
+              autocomplete="off"
+            />
+            <button class="search-btn" id="searchBtn" aria-label="Search">
+              <!-- ICON SLOT ➜ icons/search.svg -->
+              <img src="icons/search.png" alt="Search" class="icon-sm" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Enter Amount Card -->
+        <div class="card amount-card">
+          <label class="input-label" for="amountInput">Enter amount</label>
+          <div class="amount-display">
+            <span class="currency">Rs</span>
+            <input
+              type="number"
+              id="amountInput"
+              class="amount-input"
+              placeholder="0"
+              min="0"
+            />
+          </div>
+          <div class="divider"></div>
+          <p class="balance-line">Balance <span id="balanceDisplay">XXX</span></p>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Transaction Summary -->
+      <div class="card summary-card">
+        <h2 class="summary-title">Transaction Summary</h2>
+
+        <div class="summary-balance-row">
+          <div class="summary-balance-info">
+            <!-- ICON SLOT ➜ icons/ewallet-logo.svg  (small wallet icon beside balance) -->
+            <img src="icons/Wallet.png" alt="" class="icon-sm summary-wallet-icon" />
+            <div>
+              <p class="summary-balance-amount">NRP XXXX</p>
+              <p class="summary-balance-label">Balance</p>
+            </div>
+          </div>
+          <button class="summary-eye-btn" id="toggleBalance" aria-label="Show/hide balance">
+            <!-- ICON SLOT ➜ icons/eye.svg -->
+            <img src="icons/mdi_eye-off.png" alt="Toggle" class="icon-sm" />
+          </button>
+        </div>
+
+        <div class="summary-field">
+          <label class="summary-label">Recipient:</label>
+          <div class="summary-value-box" id="summaryRecipient"></div>
+        </div>
+
+        <div class="summary-field">
+          <label class="summary-label">Amount Transferred:</label>
+          <div class="summary-value-box" id="summaryAmount"></div>
+        </div>
+
+        <button class="done-btn" id="doneBtn">Done</button>
+
+        <p class="thank-you-note">Thank you for choosing EWallet</p>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/send_money.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EWallet – My Wallet</title>
+  <link rel="stylesheet" href="css/my_wallet.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="nav-logo">
+        <img src="icons/Wallet.png" alt="" class="icon-logo" />
+        <span>EWallet</span>
+      </div>
+      <!-- Search bar -->
+      <div class="search-wrapper">
+        <img src="icons/search.png" alt="Search" />
+        <input type="text" placeholder="Search" id="searchInput" />
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Notifications">
+        <img src="icons/notificationbell.png" alt="Notifications" class="icon-md" />
+      </button>
+      <button class="icon-btn" aria-label="Profile">
+        <img src="icons/userprofile.png" alt="Profile" class="icon-md" />
+      </button>
+      <div class="nav-user">
+        <span class="user-name">Username</span>
+        <span class="user-email">email@yz.com</span>
+      </div>
+      <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── PAGE BODY ── -->
+  <div class="page-body">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="sidebar-menu-label">Menu</div>
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-item">
+          <img src="icons/dashboard.png" alt="" />
+          Dashboard
+        </a>
+        <a href="#" class="sidebar-item">
+          <img src="icons/expenses.png" alt="" />
+          Expenses
+        </a>
+        <a href="my_wallet.html" class="sidebar-item active">
+          <img src="icons/Wallet.png" alt="" />
+          My wallet
+        </a>
+        <a href="#" class="sidebar-item">
+          <img src="icons/budget icon.png" alt="" />
+          Budget
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="signup.html" class="sidebar-item" id="logoutBtn">
+          <img src="icons/setting.png" alt="" />
+          <span id="sidebarBottomLabel">Setting</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main-content">
+      <h1 class="page-title">My Wallet</h1>
+
+      <div class="wallet-grid">
+
+        <!-- Wallet Card -->
+        <div class="wallet-card">
+          <div class="chip"></div>
+          <p class="wallet-balance-label">Available Balance</p>
+          <p class="wallet-balance-amount">NRP XXX</p>
+          <div class="wallet-divider"></div>
+          <div class="wallet-footer">
+            <span class="wallet-username">Username</span>
+            <div class="mastercard-icon">
+              <div class="mc-circle"></div>
+              <div class="mc-circle"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions-grid">
+          <a href="load_money.html" class="action-btn" title="Load Money">
+            <div class="action-icon-wrap">
+              <img src="icons/Wallet.png" alt="Load" />
+            </div>
+            <span class="action-label">Load</span>
+          </a>
+
+          <a href="send_money.html" class="action-btn" title="Send Money">
+            <div class="action-icon-wrap">
+              <img src="icons/send button.png" alt="Send" />
+            </div>
+            <span class="action-label">Send</span>
+          </a>
+
+          <a href="QR.html" class="action-btn" title="QR Code">
+            <div class="action-icon-wrap">
+              <img src="icons/Qrcode.png" alt="QR" />
+            </div>
+            <span class="action-label">QR</span>
+          </a>
+
+          <button class="action-btn" title="More options" onclick="alert('More options coming soon!')">
+            <div class="action-icon-wrap">
+              <img src="icons/moreicon.png" alt="More" />
+            </div>
+            <span class="action-label">More</span>
+          </button>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="transactions-card">
+          <p class="transactions-title">Recent Transactions</p>
+          <div id="transactionsList">
+            <!-- Sample transactions – replace with real data -->
+            <div class="transaction-row">
+              <div class="transaction-left">
+                <div class="transaction-icon">
+                  <img src="icons/send button.png" alt="" />
+                </div>
+                <div>
+                  <p class="transaction-name">Sent to @john</p>
+                  <p class="transaction-date">Apr 5, 2026 · 10:32 AM</p>
+                </div>
+              </div>
+              <span class="transaction-amount debit">- NRP 500</span>
+            </div>
+
+            <div class="transaction-row">
+              <div class="transaction-left">
+                <div class="transaction-icon">
+                  <img src="icons/Wallet.png" alt="" />
+                </div>
+                <div>
+                  <p class="transaction-name">Loaded via Visa</p>
+                  <p class="transaction-date">Apr 4, 2026 · 3:15 PM</p>
+                </div>
+              </div>
+              <span class="transaction-amount credit">+ NRP 2,000</span>
+            </div>
+
+            <div class="transaction-row">
+              <div class="transaction-left">
+                <div class="transaction-icon">
+                  <img src="icons/Qrcode.png" alt="" />
+                </div>
+                <div>
+                  <p class="transaction-name">QR Payment · @sara</p>
+                  <p class="transaction-date">Apr 3, 2026 · 1:00 PM</p>
+                </div>
+              </div>
+              <span class="transaction-amount debit">- NRP 150</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /wallet-grid -->
+    </main>
+  </div><!-- /page-body -->
+
+  <script>
+    // ── Theme Toggle ──
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon      = document.getElementById('themeIcon');
+    const html           = document.documentElement;
+    const sidebarBottomLabel = document.getElementById('sidebarBottomLabel');
+
+    function applyTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      // Switch sidebar bottom label between Setting (light) and Log Out (dark)
+      // matching the two screenshots
+      sidebarBottomLabel.textContent = theme === 'dark' ? 'Setting' : 'Log Out';
+      localStorage.setItem('wallet-theme', theme);
+    }
+
+    // Load saved preference
+    const savedTheme = localStorage.getItem('wallet-theme') || 'light';
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>

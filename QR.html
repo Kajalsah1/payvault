@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EWallet – Share Your QR Code</title>
+  <link rel="stylesheet" href="css/qr.css" />
+  <!-- QR code generator library (no install needed) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="nav-logo">
+        <!-- ICON SLOT ➜ icons/ewallet-logo.svg -->
+        <img src="icons/Wallet.png" alt="" class="icon-logo" />
+        <span>EWallet</span>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Notifications">
+        <!-- ICON SLOT ➜ icons/bell.svg -->
+        <img src="icons/notificationbell.png" alt="Notifications" class="icon-md" />
+      </button>
+      <button class="icon-btn" aria-label="Profile">
+        <!-- ICON SLOT ➜ icons/user.svg -->
+        <img src="icons/userprofile.png" alt="Profile" class="icon-md" />
+      </button>
+      <div class="nav-user">
+        <span class="user-name">Username</span>
+        <span class="user-email">email@yz.com</span>
+      </div>
+      <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── MAIN ── -->
+  <main class="main-content">
+    <h1 class="page-title">Share Your QR Code</h1>
+
+    <!-- QR Card -->
+    <div class="qr-card">
+      <!-- QR code renders here via JS -->
+      <div id="qrcode" class="qr-image-wrapper"></div>
+
+      <p class="qr-username">Username</p>
+      <p class="qr-email">@email@xyz.com</p>
+
+      <button class="download-btn" id="downloadBtn">
+        <!-- ICON SLOT ➜ icons/download.svg -->
+        <img src="icons/download.svg" alt="" class="icon-download" />
+        Download
+      </button>
+    </div>
+  </main>
+
+  <script src="js/qr.js"></script>
+</body>
+</html>
